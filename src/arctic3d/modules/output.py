@@ -155,6 +155,8 @@ def output_pdb(pdb_f, cl_residues_probs):
         with open(new_filename, "w") as wfile:
             for ln in original_content:
                 if ln.startswith("ATOM"):
+                    wfile.write(f"{ln}{os.linesep}")
+                else:
                     resid = int(ln[23:27].strip())
                     new_beta = 0.00
                     if resid in cl_residues_probs[cl_id].keys():
@@ -164,8 +166,6 @@ def output_pdb(pdb_f, cl_residues_probs):
                     n_blank = 3 - len(str(new_beta).split(".")[0])
                     new_line = f"{ln[:60]}{' '*n_blank}{new_beta:.2f}{ln[66:]}"
                     wfile.write(f"{new_line}{os.linesep}")
-                else:
-                    wfile.write(f"{ln}{os.linesep}")
     return output_files
 
 
