@@ -113,8 +113,6 @@ def write_residues_probs(cl_residues_probs, res_probs_filename):
             sorted_probs = sorted(
                 cl_residues_probs[key].items(), key=lambda x: x[1], reverse=True
             )
-            for pair_idx, pair in enumerate(sorted_probs, start=1):
-                cl_string += f"{pair_idx}\t{pair[0]}\t{pair[1]:.3f}{os.linesep}"
             cl_string += os.linesep
             wfile.write(cl_string)
 
