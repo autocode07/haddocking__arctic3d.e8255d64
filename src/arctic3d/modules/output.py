@@ -69,10 +69,10 @@ def write_clusters(cl_dict, cl_filename):
     cl_filename : str or Path
         name of the output filename
     """
-    log.info(f"Writing clusters to file {cl_filename}")
+    # write to file
     with open(cl_filename, "w") as wfile:
         for key in cl_dict.keys():
-            cl_string = " ".join(cl_dict[key])
+            cl_string = " ".join([str(el) for el in cl_dict[key]])
             wfile.write(f"Cluster {key} -> " + cl_string + os.linesep)
 
 
